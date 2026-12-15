@@ -10,4 +10,6 @@ Rails.application.routes.draw do
   post '/contacts', to: 'contacts#create'
 
   get "up" => "rails/health#show", as: :rails_health_check
+
+  get '/art', to: 'art#index', as: 'art'
 end
