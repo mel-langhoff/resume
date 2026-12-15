@@ -1,5 +1,3 @@
-<% content_for :full_screen do %>
-
 <div class="chip-wrapper">
   <div class="chip-stage">
 
@@ -8,9 +6,9 @@
     <%= link_to "←", root_path, class: "chip-back-btn", data: { turbo: false } %>
 
     <div class="chip-textbox">
-
       <h2>Projects</h2>
 
+      <% @by_type.each do |project| %>
         <div class="project-card">
           <h3>Personal Portfolio</h3>
           <p>Designed and deployed an interactive full-stack Ruby on Rails portfolio application featuring a custom vending machine UI with animated navigation, delayed rendering, and user-triggered interactions. Built RESTful backend services with ActiveRecord and PostgreSQL to dynamically manage project content and resume data. Implemented frontend behavior using JavaScript, HTML, CSS, and Bootstrap, including animation sequencing, image preloading, and Turbo-compatible event handling. Tested application features with RSpec, validated endpoints with Postman, and deployed to Heroku with a custom domain and production configuration.</p>
