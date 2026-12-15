@@ -1,0 +1,88 @@
+<% content_for :full_screen do %>
+
+<div class="art-page">
+
+  <header class="art-header">
+    <%= image_tag "neon.png", alt: "DREM.MEL" %>
+  </header>
+
+  <main class="art-gallery">
+
+    <div class="gallery-heading">
+      <p class="artist-location">● MEL LANGHOFF / JAMESTOWN, CO</p>
+      <h1>Glass After Hours</h1>
+      <p class="gallery-subtitle">HAND-ENGRAVED GLASS</p>
+    </div>
+
+    <div class="art-grid">
+
+      <!-- BOB DYLAN -->
+      <div class="art-piece">
+
+        <div class="art-image red-glow">
+          <%= image_tag "dylan.jpg", alt: "Bob Dylan" %>
+        </div>
+
+        <div class="art-description">
+          <span class="selection-number">A1</span>
+
+          <div>
+            <h2>Bob Dylan</h2>
+            <p>Ruby Red Glass · 6 × 4 in.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- JIMI HENDRIX -->
+      <div class="art-piece">
+
+        <div class="art-image purple-glow">
+          <%= image_tag "hendrix.jpg", alt: "Jimi Hendrix" %>
+        </div>
+
+        <div class="art-description">
+          <span class="selection-number">A2</span>
+
+          <div>
+            <h2>Jimi Hendrix</h2>
+            <p>Burgundy Glass · 6 × 4 in.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- JAMESTOWN MERCANTILE -->
+      <div class="art-piece">
+
+        <div class="art-image blue-glow">
+          <%= image_tag "mercantile.jpg", alt: "Jamestown Mercantile" %>
+        </div>
+
+        <div class="art-description">
+          <span class="selection-number">A3</span>
+
+          <div>
+            <h2>Jamestown Mercantile</h2>
+            <p>Cobalt Blue Glass · 4 × 6 in.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer class="art-footer">
+
+    <%= link_to "← RETURN TO MACHINE", root_path,
+        class: "return-machine", data: { turbo: false } %>
+
+    <p>DREM.MEL · HANDMADE IN COLORADO</p>
+
+  </footer>
+
+</div>
+
+<% end %>

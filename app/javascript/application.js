@@ -35,7 +35,7 @@ document.addEventListener("turbo:load", () => {
     contact: "contact.png",
     github: "github.png",
     linkedin: "linkedin.png",
-    topshelf: "topshelf.png"
+    art: "art.png"
   }
 
   if (window.vendingClickBound) return

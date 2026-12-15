@@ -62,7 +62,7 @@ html, body {
 .machine-btn[data-key="contact"]  { top: 57%; left: 33.5%; }
 .machine-btn[data-key="github"]   { top: 57%; left: 41%; }
 .machine-btn[data-key="linkedin"] { top: 57%; left: 56.5%; }
-.machine-btn[data-key="topshelf"] { top: 57%; left: 63.5%; }
+.machine-btn[data-key="art"] { top: 57%; left: 63.5%; }
 
 /* =========================
    CHIP PAGE (FINAL WORKING)
@@ -280,4 +280,247 @@ html, body {
   margin-bottom: 15px;
   border-radius: 8px;
   color: red;
+}
+
+/* =========================
+   DREM.MEL ART GALLERY
+========================= */
+
+.art-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 0% 40%,
+      #1b0b24,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 100% 65%,
+      #071b35,
+      transparent 55%
+    ),
+    #050509;
+
+  color: white;
+  font-family: "Inter", sans-serif;
+}
+
+/* HEADER */
+
+.art-header img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 75%,
+    transparent 100%
+  );
+}
+
+/* GALLERY */
+
+.art-gallery {
+  width: 88%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+.gallery-heading {
+  padding: 30px 0;
+  margin-bottom: 60px;
+  border-bottom: 1px solid #343444;
+}
+
+.gallery-heading h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: clamp(38px, 5vw, 72px);
+  color: #fff;
+  margin: 10px 0;
+}
+
+.artist-location {
+  color: #ff69b4;
+  font-family: monospace;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.gallery-subtitle {
+  color: #9299b4;
+  font-family: monospace;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+/* ARTWORK GRID */
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 80px 60px;
+  align-items: start;
+}
+
+.art-piece {
+  min-width: 0;
+}
+
+.art-image {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  transition: transform 0.4s ease;
+}
+
+.art-image:hover {
+  transform: translateY(-6px);
+}
+
+.art-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ROTATE MUSICIAN PHOTOS */
+
+.red-glow,
+.purple-glow {
+  aspect-ratio: 3 / 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.red-glow img,
+.purple-glow img {
+  flex-shrink: 0;
+  width: 86%;
+  transform: rotate(-87deg);
+}
+
+.red-glow {
+  box-shadow: 0 0 40px rgba(255, 0, 60, 0.2);
+}
+
+.purple-glow {
+  box-shadow: 0 0 40px rgba(190, 0, 255, 0.2);
+}
+
+.blue-glow {
+  box-shadow: 0 0 40px rgba(0, 140, 255, 0.25);
+}
+
+/* ARTWORK LABELS */
+
+.art-description {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.art-description h2 {
+  font-family: "DM Serif Display", serif;
+  font-size: 30px;
+  margin: 0;
+  color: #fff;
+}
+
+.art-description p {
+  color: #a4a6ba;
+  font-size: 14px;
+  margin: 5px 0 0;
+}
+
+.selection-number {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #36bfff;
+  border-radius: 5px;
+  color: #70d8ff;
+  background: #071421;
+  font-family: monospace;
+  font-size: 18px;
+
+  box-shadow:
+    0 0 10px rgba(0, 170, 255, 0.25),
+    inset 0 0 8px rgba(0, 170, 255, 0.15);
+
+  text-shadow: 0 0 8px #009dff;
+}
+
+/* FOOTER */
+
+.art-footer {
+  text-align: center;
+  padding: 100px 20px 60px;
+
+  background: linear-gradient(
+    transparent,
+    #080c19,
+    #020205
+  );
+}
+
+.return-machine {
+  display: inline-block;
+  padding: 15px 28px;
+  border: 2px solid #ff1493;
+  border-radius: 8px;
+  color: #ff80c8;
+  font-family: monospace;
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-decoration: none;
+  text-shadow: 0 0 10px #ff1493;
+
+  box-shadow:
+    0 0 15px rgba(255, 20, 147, 0.4),
+    inset 0 0 15px rgba(255, 20, 147, 0.2);
+
+  transition: all 0.3s ease;
+}
+
+.return-machine:hover {
+  color: white;
+  background: #ff1493;
+  box-shadow: 0 0 35px #ff1493;
+  text-decoration: none;
+}
+
+.art-footer p {
+  margin-top: 40px;
+  color: #73778d;
+  font-family: monospace;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .art-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .art-gallery {
+    width: 90%;
+  }
+
+  .gallery-heading {
+    margin-bottom: 35px;
+  }
+
+  .art-description h2 {
+    font-size: 24px;
+  }
+
+  .art-footer {
+    padding-top: 50px;
+  }
 }

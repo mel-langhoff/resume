@@ -12,7 +12,7 @@ document.addEventListener("turbo:load", () => {
     contact:  { img: "contact.png" },
     github:   { img: "github.png" },
     linkedin: { img: "linkedin.png" },
-    topshelf: { img: "topshelf.png" }
+    art: { img: "art.png" }
   }
 
   function dropBottle(btn, key, url) {
