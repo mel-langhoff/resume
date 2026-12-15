@@ -11,24 +11,31 @@
 
       <h2>Projects</h2>
 
-      <div class="filter-bar">
-        <strong>Filter:</strong>
-        | <%= link_to 'All', projects_path(project_type: 'All'), data: { turbo: false } %> |
-        <% @types.each do |type| %>
-          <%= link_to type.capitalize, projects_path(project_type: type), data: { turbo: false } %> |
-        <% end %>
-      </div>
-
-      <% @by_type.each do |project| %>
         <div class="project-card">
-          <h3><%= project.title %></h3>
-          <p><%= project.description %></p>
-          <p class="tech">Tech: <%= project.tech %></p>
+          <h3>Personal Portfolio</h3>
+          <p>Designed and deployed an interactive full-stack Ruby on Rails portfolio application featuring a custom vending machine UI with animated navigation, delayed rendering, and user-triggered interactions. Built RESTful backend services with ActiveRecord and PostgreSQL to dynamically manage project content and resume data. Implemented frontend behavior using JavaScript, HTML, CSS, and Bootstrap, including animation sequencing, image preloading, and Turbo-compatible event handling. Tested application features with RSpec, validated endpoints with Postman, and deployed to Heroku with a custom domain and production configuration.</p>
+          <p class="tech">Tech: Ruby on Rails, Ruby, PostgreSQL, ActiveRecord, REST APIs, JavaScript, RSpec, Postman, HTML, CSS, Bootstrap, Turbo, Heroku, Git</p>
         </div>
-      <% end %>
+
+        <div class="project-card">
+          <h3>Pimp My Res</h3>
+          <p>Built a Ruby on Rails automation platform that scrapes job postings and generates tailored resumes using Nokogiri web scraping and OpenAI API integrations. Designed modular, service-oriented components for data ingestion, content generation, and PDF export, enabling dynamic resume customization per job posting. Implemented relational data models with ActiveRecord and PostgreSQL to manage structured professional data and job metadata. Developed the user interface with HTML, CSS, and Bootstrap, and integrated automated testing with RSpec, API validation with Postman, and CI/CD workflows for continuous improvement.</p>
+          <p class="tech">Tech: Ruby on Rails, Ruby, PostgreSQL, Nokogiri, OpenAI API, REST APIs, ActiveRecord, HTML, CSS, Bootstrap, RSpec, Postman, CI/CD, Git</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Professional API</h3>
+          <p>Engineered a Ruby on Rails backend API that collects, structures, and serves professional experience data to support automated résumé generation and formatting tools. Designed RESTful endpoints and relational data models using ActiveRecord and PostgreSQL to store and expose structured career information. Enabled integration with external services and frontend applications for dynamic resume assembly and customization. Demonstrates backend API design, data normalization, and scalable architecture for content-driven applications.</p>
+          <p class="tech">Tech: Ruby, Ruby on Rails, PostgreSQL, ActiveRecord, REST APIs, JSON, RSpec, Git</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Top Shelf Roles</h3>
+          <p>Developed a Ruby on Rails application that aggregates, scores, and ranks curated backend engineering job postings into a searchable dashboard, reducing the need to manually browse multiple job boards. Implemented web scraping services to collect job data from multiple sources and built AI-driven scoring logic to evaluate role relevance based on keywords and requirements. Designed relational data models with ActiveRecord and PostgreSQL, and built filtering and search functionality by title, company, and location. Developed a responsive frontend using HTML, CSS, and Bootstrap, and deployed to Heroku with continuous updates to job data.</p>
+          <p class="tech">Tech: Ruby, Ruby on Rails, PostgreSQL, ActiveRecord, REST APIs, JSON, Web Scraping, RSpec, Bootstrap, HTML, CSS, Git, Heroku</p>
+        </div>
 
     </div>
-
   </div>
 </div>
 
