@@ -1,10 +1,8 @@
 <div class="chip-wrapper">
   <div class="chip-stage">
 
-    <!-- 🔥 CHIP IMAGE -->
     <%= image_tag "chips.png", class: "chip-img" %>
 
-    <!-- 🔥 BACK BUTTON -->
     <div class="chip-ui">
       <%= link_to "←", root_path, class: "chip-back-btn", data: { turbo: false } %>
     </div>
@@ -12,9 +10,30 @@
     <div class="chip-textbox">
       <h2>About</h2>
 
-    <p>
-    <%= image_tag "hiking.jpg", class: "chip-profile-pic" %>
-    <p>
+      <%= image_tag "hiking.jpg", class: "chip-profile-pic" %>
+
+      <p>
+        I grew up in Milwaukee and somehow ended up in a tiny mountain town
+        in Colorado, which feels pretty on brand for how my life has gone.
+        Lots of unexpected turns, questionable decisions, and an insatiable
+        curiosity about how things work.
+      </p>
+
+      <p>
+        I’m a backend developer, technical project manager, linguist,
+        and lifelong student. I’ve never really been just one thing, and
+        I like it that way.
+      </p>
+
+      <p>
+        Above all else, I’m an artist. Sometimes my medium is glass,
+        sometimes it’s wood, and sometimes it’s Ruby. I see programming
+        as another form of artistic expression. A code editor is just
+        another blank canvas, and a programming language is another
+        paintbrush. Although, admittedly, my Dremel has never thrown
+        a syntax error.
+      </p>
+
       <p>
         Backend developer with a background in project management, Agile delivery,
         and building scalable tools. Passionate about Ruby on Rails, APIs, and

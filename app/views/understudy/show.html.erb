@@ -1,0 +1,23 @@
+<% content_for :full_screen do %>
+
+  <section class="runner">
+
+    <div class="understudy-navigation">
+      <%= link_to "✦  GLASS AFTER HOURS  ✦", "/art",
+          class: "understudy-button",
+          data: { turbo: false } %>
+    </div>
+
+    <%= image_tag "understudy.png",
+        class: "understudy-hero",
+        alt: "Understudy — Second Best. Technically Art." %>
+
+    <div class="understudy-navigation">
+      <%= link_to "✦  RETURN TO MACHINE  ✦", root_path,
+          class: "understudy-button",
+          data: { turbo: false } %>
+    </div>
+
+  </section>
+
+<% end %>

@@ -3,8 +3,14 @@
 <div class="art-page">
 
   <header class="art-header">
-    <%= image_tag "neon.png", alt: "DREM.MEL" %>
-  </header>
+  <%= image_tag "neon.png", alt: "DREM.MEL" %>
+
+  <%= link_to understudy_path, class: "understudy-link",
+      data: { turbo: false } do %>
+    <span class="understudy-title">UNDERSTUDY</span>
+    <span class="understudy-tagline">Technically Art.</span>
+  <% end %>
+</header>
 
   <main class="art-gallery">
 

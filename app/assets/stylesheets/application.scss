@@ -524,3 +524,110 @@ html, body {
     padding-top: 50px;
   }
 }
+
+
+.understudy-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 25px auto;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.understudy-title {
+  font-family: monospace;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #ff80c8;
+  text-shadow: 0 0 10px #ff1493;
+}
+
+.understudy-tagline {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #ffe066;
+  text-shadow: 0 0 10px #ff9900;
+}
+
+.understudy-link:hover {
+  transform: rotate(-3deg) scale(1.08);
+}
+
+.runner {
+  min-height: 100vh;
+  background: #05152f;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.understudy-hero {
+  display: block;
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+}
+
+.understudy-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 25px 0;
+}
+
+.understudy-button {
+  display: inline-block;
+  position: relative;
+  padding: 16px 42px;
+  background: #081a36;
+  color: #ffda72;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  text-decoration: none;
+  text-align: center;
+  border: 4px double #ffc542;
+  border-radius: 50px;
+  box-shadow:
+    0 0 0 3px #081a36,
+    0 0 0 5px #c88a24,
+    0 6px 0 5px #8c351e,
+    0 12px 25px rgba(0, 0, 0, 0.5);
+  text-shadow: 2px 2px 0 #782b13;
+  transition: all 0.25s ease;
+}
+
+.understudy-button:hover {
+  background: #b72b17;
+  color: #fff1c6;
+  transform: translateY(-4px) scale(1.04);
+  box-shadow:
+    0 0 0 3px #081a36,
+    0 0 0 5px #ffc542,
+    0 8px 0 5px #8c351e,
+    0 0 30px rgba(255, 196, 50, 0.5);
+}
+
+.understudy-button:active {
+  transform: translateY(4px);
+}
+
+@media (max-width: 600px) {
+  .understudy-button {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    padding: 14px 22px;
+  }
+
+  .runner {
+    padding: 15px 0;
+  }
+}
