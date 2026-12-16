@@ -765,3 +765,35 @@ html, body {
     padding: 15px 20px;
   }
 }
+
+#bottle-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.falling-bottle {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  transform-origin: center;
+  animation: none;
+  transition: none;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+}
+
+.screen-hit {
+  animation: shake 0.2s;
+}
+
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-6px, 4px); }
+  50%  { transform: translate(6px, -4px); }
+  75%  { transform: translate(-4px, 3px); }
+  100% { transform: translate(0, 0); }
+}
