@@ -1,46 +1,775 @@
-<div class="chip-wrapper">
-  <div class="chip-stage">
+<% content_for :full_screen do %>
 
-    <%= image_tag "chips.png", class: "chip-img" %>
+<style>
 
-    <div class="chip-ui">
-      <%= link_to "←", root_path, class: "chip-back-btn", data: { turbo: false } %>
-    </div>
+  /* ==============================
+     BASE STYLING
+  ============================== */
 
-    <div class="chip-textbox">
-      <h2>About</h2>
+  html:has(.mel-about),
+  body:has(.mel-about) {
+    margin: 0;
+    height: auto;
+    overflow: visible;
+    background: #fff6e7;
+  }
 
-      <%= image_tag "hiking.jpg", class: "chip-profile-pic" %>
+  .mel-about {
+    background: #fff6e7;
+    color: #101c34;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+  }
 
-      <p>
-        I grew up in Milwaukee and somehow ended up in a tiny mountain town
-        in Colorado, which feels pretty on brand for how my life has gone.
-        Lots of unexpected turns, questionable decisions, and an insatiable
-        curiosity about how things work.
-      </p>
+  .mel-about * {
+    box-sizing: border-box;
+  }
 
-      <p>
-        I’m a backend developer, technical project manager, linguist,
-        and lifelong student. I’ve never really been just one thing, and
-        I like it that way.
-      </p>
+  .mel-about a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-      <p>
-        Above all else, I’m an artist. Sometimes my medium is glass,
-        sometimes it’s wood, and sometimes it’s Ruby. I see programming
-        as another form of artistic expression. A code editor is just
-        another blank canvas, and a programming language is another
-        paintbrush. Although, admittedly, my Dremel has never thrown
-        a syntax error.
-      </p>
+  .mel-about a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 
-      <p>
-        Backend developer with a background in project management, Agile delivery,
-        and building scalable tools. Passionate about Ruby on Rails, APIs, and
-        creating things that actually get used.
-      </p>
 
-    </div>
+  /* ==============================
+     NAVIGATION
+  ============================== */
 
-  </div>
+  .mel-about nav,
+  .mel-about footer,
+  .mel-about aside {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3vw;
+    background: #020925;
+    color: white;
+    padding: 18px 6%;
+    font: bold 14px monospace;
+    text-transform: uppercase;
+  }
+
+  .mel-about nav a:first-child,
+  .mel-about footer a:first-child {
+    margin-right: auto;
+  }
+
+  .mel-about nav a:hover,
+  .mel-about footer a:hover {
+    color: #ff8491;
+  }
+
+
+  /* ==============================
+     HERO IMAGE
+  ============================== */
+
+  .mel-about .about-hero {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #8f0017;
+    line-height: 0;
+  }
+
+  .mel-about .about-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+
+  /* ==============================
+     SECTION NAVIGATION
+  ============================== */
+
+  .mel-about aside {
+    background: #b50925;
+    justify-content: center;
+    gap: 5vw;
+    padding: 20px 5%;
+  }
+
+  .mel-about aside b {
+    color: #ffdb82;
+    margin-right: 7px;
+  }
+
+  .mel-about aside a:hover {
+    color: #ffdb82;
+  }
+
+
+  /* ==============================
+     MAIN CONTENT
+  ============================== */
+
+  .mel-about main {
+    width: 88%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding-bottom: 65px;
+  }
+
+  .mel-about p {
+    margin: 0 0 22px;
+  }
+
+  .mel-about p:last-child {
+    margin-bottom: 0;
+  }
+
+
+  /* ==============================
+     INTRODUCTION
+  ============================== */
+
+  .mel-about .about-intro {
+    display: grid;
+    grid-template-columns: 43% 1fr;
+    gap: 6%;
+    align-items: center;
+    padding: 75px 0;
+    border-bottom: 3px solid #101c34;
+  }
+
+  .mel-about .about-label {
+    display: block;
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b50925;
+    margin-bottom: 12px;
+  }
+
+  .mel-about h1 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(64px, 8vw, 108px);
+    line-height: .95;
+    letter-spacing: -.075em;
+    color: #b50925;
+    margin: 0;
+  }
+
+  .mel-about .intro-copy {
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+
+  /* ==============================
+     BIOGRAPHY SECTIONS
+  ============================== */
+
+  .mel-about .about-section {
+    display: grid;
+    grid-template-columns: 34% 1fr;
+    gap: 8%;
+    padding: 70px 0;
+    border-bottom: 2px solid #e7c9b6;
+  }
+
+  .mel-about .about-section:last-child {
+    border-bottom: none;
+  }
+
+  .mel-about h2 {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(35px, 3.6vw, 54px);
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: -.055em;
+    color: #101c34;
+    margin: 0;
+  }
+
+  .mel-about .selection {
+    display: inline-block;
+    background: linear-gradient(#ed2941, #b50925);
+    color: white;
+    font-family: monospace;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid #ff6576;
+    border-radius: 7px;
+    box-shadow: 0 4px #790719;
+    padding: 7px 18px;
+    margin-bottom: 25px;
+  }
+
+
+  /* ==============================
+     PULL QUOTES
+  ============================== */
+
+  .mel-about blockquote {
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 2.8vw, 39px);
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+    color: #b50925;
+    margin: 32px 0;
+    padding: 0 0 0 24px;
+    border-left: 5px solid #b50925;
+  }
+
+
+  /* ==============================
+     BUTTONS
+  ============================== */
+
+  .mel-about .about-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 30px;
+  }
+
+  .mel-about .about-btn {
+    display: inline-block;
+    background: linear-gradient(#e9253e, #b50925);
+    color: white;
+    font-family: monospace;
+    font-size: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 13px 24px;
+    border: 1px solid #f75267;
+    border-radius: 8px;
+    box-shadow: 0 4px #790719;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .mel-about .about-btn:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 6px #790719,
+      0 0 20px #ff243855;
+    color: white;
+    text-decoration: none;
+  }
+
+  .mel-about .about-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px #790719;
+  }
+
+
+  /* ==============================
+     HIKING PHOTO
+  ============================== */
+
+  .mel-about .about-photo {
+    margin: 40px auto 15px;
+    width: 85%;
+    max-width: 310px;
+    background: white;
+    padding: 12px 12px 30px;
+    transform: rotate(-5deg);
+    box-shadow: 0 10px 25px #101c3430;
+    transition: transform .3s ease;
+  }
+
+  .mel-about .about-photo:hover {
+    transform: rotate(0deg) scale(1.04);
+  }
+
+  .mel-about .about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mel-about .about-photo figcaption {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    color: #101c34;
+    margin-top: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+
+  /* ==============================
+     CLOSING SECTION
+  ============================== */
+
+  .mel-about .about-closing {
+    background: #b50925;
+    color: #fff6e7;
+    text-align: center;
+    padding: 65px 6%;
+  }
+
+  .mel-about .about-closing h2 {
+    color: #fff6e7;
+    font-size: clamp(38px, 5vw, 72px);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .mel-about .about-closing p {
+    font-size: 19px;
+    max-width: 650px;
+    margin: 0 auto 25px;
+  }
+
+  .mel-about .contact-btn {
+    display: inline-block;
+    background: #fff6e7;
+    color: #a70820;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 16px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 8px;
+    box-shadow: 0 5px #790719;
+    transition: transform .2s ease;
+  }
+
+  .mel-about .contact-btn:hover {
+    transform: translateY(-3px);
+    text-decoration: none;
+  }
+
+
+  /* ==============================
+     MOBILE
+  ============================== */
+
+  @media (max-width: 750px) {
+
+    .mel-about {
+      font-size: 17px;
+    }
+
+    .mel-about nav,
+    .mel-about footer {
+      padding: 16px 4%;
+      gap: 4vw;
+      font-size: 12px;
+    }
+
+    .mel-about aside {
+      gap: 15px;
+      padding: 17px 4%;
+      font-size: 12px;
+    }
+
+    .mel-about .about-intro,
+    .mel-about .about-section {
+      grid-template-columns: 1fr;
+      gap: 25px;
+      padding: 42px 0;
+    }
+
+    .mel-about h1 {
+      font-size: clamp(60px, 15vw, 95px);
+    }
+
+    .mel-about h2 {
+      font-size: 36px;
+    }
+
+    .mel-about .selection {
+      margin-bottom: 20px;
+    }
+
+    .mel-about .intro-copy {
+      font-size: 20px;
+    }
+
+    .mel-about blockquote {
+      font-size: 28px;
+      padding-left: 17px;
+    }
+
+    .mel-about .about-photo {
+      width: 65%;
+      max-width: 250px;
+      margin: 35px auto 20px;
+    }
+
+    .mel-about .about-btn {
+      font-size: 13px;
+      padding: 12px 18px;
+    }
+
+    .mel-about .about-closing {
+      padding: 45px 6%;
+    }
+
+    .mel-about main {
+      padding-bottom: 25px;
+    }
+
+  }
+
+</style>
+
+
+<div class="mel-about" id="about-top" data-turbo="false">
+
+
+  <!-- ==============================
+       TOP NAVIGATION
+  ============================== -->
+
+  <nav aria-label="Portfolio">
+
+    <a href="/">← Machine</a>
+
+    <a href="/resume">Résumé</a>
+
+    <a href="/projects">Projects</a>
+
+    <a href="/art">Art</a>
+
+    <a href="/contact">Contact</a>
+
+  </nav>
+
+
+  <!-- ==============================
+       CHERRY COLA HERO
+  ============================== -->
+
+  <header class="about-hero">
+
+    <%= image_tag "mel-cola.png",
+        alt: "Mel Langhoff. 100% original. Zero filler. Born in Milwaukee. Bottled in Colorado.",
+        fetchpriority: "high" %>
+
+  </header>
+
+
+  <!-- ==============================
+       JUMP NAVIGATION
+  ============================== -->
+
+  <aside aria-label="Jump to a section">
+
+    <a href="#a1">
+      <b>A1</b>My Story
+    </a>
+
+    <a href="#a2">
+      <b>A2</b>My Background
+    </a>
+
+    <a href="#a3">
+      <b>A3</b>Off the Clock
+    </a>
+
+  </aside>
+
+
+  <main>
+
+
+    <!-- ==============================
+         INTRODUCTION
+    ============================== -->
+
+    <section class="about-intro">
+
+      <div>
+
+        <span class="about-label">
+          ★ About Me
+        </span>
+
+        <h1>Hi, I’m Mel.</h1>
+
+      </div>
+
+      <div class="intro-copy">
+
+        <p>
+          I’m an artist, backend developer, technical project
+          manager, linguist, and lifelong student.
+        </p>
+
+        <p>
+          I’ve never really been just one thing,
+          and I like it that way.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==============================
+         A1 — MY STORY
+    ============================== -->
+
+    <section class="about-section" id="a1">
+
+      <div>
+
+        <span class="selection">A1</span>
+
+        <h2>
+          Milwaukee to the Mountains.
+        </h2>
+
+      </div>
+
+      <div>
+
+        <p>
+          I grew up in Milwaukee and somehow ended up in a tiny
+          mountain town in Colorado, which feels pretty on brand
+          for how my life has gone. Lots of unexpected turns,
+          questionable decisions, and an insatiable curiosity
+          about how things work.
+        </p>
+
+        <p>
+          Above all else, I’m an artist. I engrave glass,
+          burn designs into wood, and occasionally spend an
+          unreasonable amount of time figuring out how to make
+          a bottle fly out of a vending machine on the internet.
+        </p>
+
+        <p>
+          I consider programming another form of artistic
+          expression. There’s something incredibly satisfying
+          about taking an idea that exists entirely in your
+          head and bringing it to life, whether that involves
+          a Dremel, a woodburning pen, or several hundred
+          lines of code.
+        </p>
+
+        <blockquote>
+          Admittedly, my Dremel has never thrown a syntax error.
+        </blockquote>
+
+        <div class="about-buttons">
+
+          <a href="/art" class="about-btn">
+            Explore My Art ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==============================
+         A2 — PROFESSIONAL BACKGROUND
+    ============================== -->
+
+    <section class="about-section" id="a2">
+
+      <div>
+
+        <span class="selection">A2</span>
+
+        <h2>
+          From Linguistics to Logic.
+        </h2>
+
+      </div>
+
+      <div>
+
+        <p>
+          Language has always been a huge part of my life.
+          I earned degrees in Linguistics and Spanish from
+          the University of Wisconsin–Madison, became fluent
+          in Spanish, and spent time teaching English in
+          Barcelona.
+        </p>
+
+        <p>
+          Eventually, I decided to learn a few languages
+          that computers speak, too.
+        </p>
+
+        <p>
+          Before I started writing code, I was deep in the
+          world of project management and IT consulting,
+          working with teams at Xcel Energy, Sling TV,
+          Crocs, and Sovos.
+        </p>
+
+        <p>
+          I managed enterprise software implementations,
+          coordinated cloud migrations, worked with
+          international clients, and learned how to navigate
+          ambiguity, bring people together, and turn abstract
+          ideas into tangible results.
+        </p>
+
+        <p>
+          At the Turing School of Software &amp; Design,
+          I immersed myself in backend development,
+          building APIs, designing data models, and discovering
+          just how much time one person can spend looking
+          for a missing comma.
+        </p>
+
+        <p>
+          My background in linguistics has also shaped the way
+          I approach programming. Both involve patterns,
+          structure, interpretation, and understanding how
+          individual components work together to create meaning.
+        </p>
+
+        <p>
+          More recently, I’ve started exploring Python,
+          computational linguistics, and computer vision through
+          independent projects that bring some of my favorite
+          disciplines together.
+        </p>
+
+        <blockquote>
+          Apparently, one language degree wasn’t enough.
+        </blockquote>
+
+        <div class="about-buttons">
+
+          <a href="/resume" class="about-btn">
+            View Résumé ↗
+          </a>
+
+          <a href="/projects" class="about-btn">
+            Explore Projects ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ==============================
+         A3 — PERSONAL INTERESTS
+    ============================== -->
+
+    <section class="about-section" id="a3">
+
+      <div>
+
+        <span class="selection">A3</span>
+
+        <h2>
+          Off the Clock.
+        </h2>
+
+        <figure class="about-photo">
+
+          <%= image_tag "hiking.jpg",
+              alt: "Mel hiking outdoors",
+              loading: "lazy" %>
+
+          <figcaption>
+            Somewhere in Colorado
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+      <div>
+
+        <p>
+          Outside of work, I’m usually making something,
+          cooking, baking, engraving glass, experimenting
+          with pyrography, reading, or wandering around
+          the Rocky Mountains.
+        </p>
+
+        <p>
+          I love learning new things, particularly when
+          they give me another excuse to make something
+          with my hands or spend an entire afternoon
+          researching a subject I knew absolutely nothing
+          about that morning.
+        </p>
+
+        <p>
+          Whether I’m engraving a portrait into glass,
+          designing a database, learning a new language,
+          or managing a complex technical project,
+          I’m drawn to the same process.
+        </p>
+
+        <p>
+          Starting with an idea, figuring out how all the
+          pieces fit together, and creating something that
+          didn’t exist before.
+        </p>
+
+        <blockquote>
+          I have far too many hobbies and absolutely no
+          intention of doing anything about it.
+        </blockquote>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ==============================
+       CONTACT
+  ============================== -->
+
+  <section class="about-closing">
+
+    <h2>Let's make something.</h2>
+
+    <p>
+      A website, a piece of art, a better way of doing
+      something, or just a really good conversation.
+    </p>
+
+    <a href="/contact" class="contact-btn">
+      Get in Touch ↗
+    </a>
+
+  </section>
+
+
+  <!-- ==============================
+       FOOTER
+  ============================== -->
+
+  <footer>
+
+    <a href="/">← Return to machine</a>
+
+    <a href="#about-top">Back to top ↑</a>
+
+  </footer>
+
 </div>
+
+<% end %>
