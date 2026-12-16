@@ -631,3 +631,140 @@ html, body {
     padding: 15px 0;
   }
 }
+
+
+.understudy-description {
+  width: 90%;
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 55px 40px;
+  text-align: center;
+  border-top: 4px double #dca638;
+  border-bottom: 4px double #dca638;
+  box-sizing: border-box;
+}
+
+.understudy-category {
+  font-family: monospace;
+  font-size: 0.95rem;
+  letter-spacing: 5px;
+  color: #ffc542;
+  margin-bottom: 25px;
+}
+
+.understudy-description h2 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  color: #ffebc6;
+  text-shadow: 3px 3px 0 #b73013;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.understudy-punchline {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  color: #ffc542;
+  transform: rotate(-2deg);
+  margin-bottom: 35px;
+}
+
+.understudy-blurb {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #fff0cf;
+}
+
+.understudy-blurb strong {
+  color: #ffc542;
+}
+
+.understudy-verdict {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.8rem;
+  color: #ffebc6;
+  margin-bottom: 40px;
+}
+
+.understudy-verdict em {
+  color: #ffc542;
+  text-shadow: 2px 2px 0 #b73013;
+}
+
+/* Vintage admission ticket */
+
+.understudy-ticket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffcf57;
+  color: #05152f;
+  border: 3px solid #ffcf57;
+  outline: 2px solid #782414;
+  outline-offset: -7px;
+  box-shadow: 5px 7px 0 #b0321b;
+  transform: rotate(-3deg);
+  transition: transform 0.3s ease;
+}
+
+.understudy-ticket:hover {
+  transform: rotate(2deg) scale(1.05);
+}
+
+.ticket-status {
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: #782414;
+  border-right: 2px dashed #8c4719;
+  padding: 22px;
+}
+
+.ticket-download {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.5rem;
+  padding: 18px 25px;
+  color: #05152f;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .understudy-description {
+    padding: 35px 15px;
+    margin: 30px auto;
+  }
+
+  .understudy-category {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+
+  .understudy-blurb {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .understudy-ticket {
+    flex-direction: column;
+  }
+
+  .ticket-status {
+    border-right: none;
+    border-bottom: 2px dashed #8c4719;
+    padding: 15px 20px;
+    width: 90%;
+    box-sizing: border-box;
+  }
+
+  .ticket-download {
+    font-size: 1.15rem;
+    padding: 15px 20px;
+  }
+}
