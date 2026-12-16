@@ -324,6 +324,38 @@
 
   }
 
+
+  /* B3 — Expandable skills */
+  .icecv #b3 details {border-bottom:1px solid #abc1df}
+  .icecv #b3 summary {
+    display:flex;align-items:center;gap:16px;cursor:pointer;
+    padding:22px 10px;list-style:none;color:#0b244d;
+    font:800 clamp(18px,2vw,24px)/1.25 Arial,sans-serif;
+    letter-spacing:-.025em
+  }
+  .icecv #b3 summary::-webkit-details-marker {display:none}
+  .icecv #b3 summary:hover,.icecv #b3 details[open] summary {background:#e2efff;color:#003fa8}
+  .icecv #b3 summary:focus-visible {outline:3px solid #0548c5;outline-offset:-3px}
+  .icecv #b3 summary::after {
+    content:"+";margin-left:auto;flex:none;
+    background:#074ac1;color:white;border-radius:6px;
+    font:700 22px/32px monospace;width:32px;text-align:center;box-shadow:0 3px #042869
+  }
+  .icecv #b3 details[open] summary::after {content:"−"}
+  .icecv #b3 summary em {
+    display:block;font:700 12px/1.6 monospace;letter-spacing:.09em;
+    text-transform:uppercase;color:#064aa7;margin-bottom:4px
+  }
+  .icecv #b3 dl {margin:0;padding:0 12px}
+  .icecv #b3 dl>div {display:grid;grid-template-columns:29% 1fr;gap:6px 4%;padding:18px 0}
+  .icecv #b3 dl>div+div {border-top:1px dashed #b9cee9}
+  .icecv #b3 dt {color:#0546bc;font-weight:bold}
+  .icecv #b3 dd {margin:0;line-height:1.65}
+  .icecv #b3 .learning {background:#edf6ff;margin:0;padding:18px 12px}
+  @media(max-width:700px){
+    .icecv #b3 dl>div {grid-template-columns:1fr}
+    .icecv #b3 summary {padding:18px 5px;gap:10px}
+  }
 </style>
 
 
@@ -363,6 +395,8 @@
       </p>
 
       <a class="download"
+
+
          href="/Melissa_Langhoff_Resume.pdf"
          download="Melissa_Langhoff_Resume.pdf">
         ↓ Download Résumé &nbsp; PDF
@@ -400,11 +434,9 @@
 
       <p>
 
-        <a href="mailto:mlanghoff@uwalumni.com">
-          mlanghoff@uwalumni.com
-        </a>
+        
 
-        · Boulder, CO ·
+        Boulder, CO ·
 
         <a href="https://github.com/mel-langhoff"
            target="_blank"
@@ -436,7 +468,7 @@
         <strong>Core Skills</strong>
 
         <div>
-          Agile delivery · English and Spanish · PostgreSQL ·
+          Agile delivery · English and Spanish · PostgreSQL · Python · 
           REST APIs · Ruby on Rails · SaaS platforms ·
           Stakeholder management · System integrations
         </div>
@@ -474,7 +506,7 @@
           <h3>Mountainview Consulting</h3>
 
           <h4>
-            Technical Project Management Consultant (Part-time)
+            Technical Project Management Consultant
           </h4>
 
           <ul>
@@ -748,160 +780,413 @@
     ============================== -->
 
     <section id="b3">
+      <h2><span>B3</span> Skills</h2>
+      <p>Choose a category to see the tools and techniques behind my work.</p>
 
-      <h2>
-        <span>B3</span>
-        Skills
-      </h2>
+      <!-- Technical Project &amp; Program Management -->
+      <details open>
+        <summary><span>Technical Project &amp; Program Management</span></summary>
 
+        <dl>
+          <div>
+            <dt>Methodologies</dt>
+            <dd>
+              Agile project management, Scrum, Kanban, Waterfall, hybrid project
+              management, software development life cycle (SDLC), project lifecycle
+              management, program management, project management office (PMO) operations
+            </dd>
+          </div>
+          <div>
+            <dt>Planning &amp; execution</dt>
+            <dd>
+              Project scoping, scheduling, resource allocation, budget management,
+              milestone tracking, dependency management, risk management, issue
+              resolution, change management, release management, cutover planning,
+              implementation planning
+            </dd>
+          </div>
+          <div>
+            <dt>Agile delivery</dt>
+            <dd>
+              Sprint planning, backlog management and refinement, user stories,
+              acceptance criteria, sprint retrospectives, daily stand-ups,
+              cross-functional coordination, Agile transformation, continuous improvement
+            </dd>
+          </div>
+          <div>
+            <dt>Product management</dt>
+            <dd>
+              Product lifecycle management, product roadmaps, feature prioritization,
+              requirements gathering, business and technical requirements, requirements
+              documentation, stakeholder alignment, product delivery
+            </dd>
+          </div>
+          <div>
+            <dt>Reporting &amp; analytics</dt>
+            <dd>
+              Key performance indicators (KPIs), operational metrics, performance
+              dashboards, automated reporting, delivery metrics, data-driven decision
+              making, process analysis, project status reporting, executive reporting
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-      <!-- BACKEND -->
+      <!-- Software Development &amp; Automation -->
+      <details>
+        <summary><span>Software Development &amp; Automation</span></summary>
 
-      <article>
+        <dl>
+          <div>
+            <dt>Programming &amp; scripting</dt>
+            <dd>
+              Ruby, PHP, JavaScript, SQL, Bash, Python (learning)
+            </dd>
+          </div>
+          <div>
+            <dt>Backend development</dt>
+            <dd>
+              Ruby on Rails, ActiveRecord, Action Mailer, RESTful architecture,
+              Model-View-Controller (MVC), object-oriented programming (OOP), service
+              objects, application architecture, server-side development
+            </dd>
+          </div>
+          <div>
+            <dt>Ruby frameworks &amp; libraries</dt>
+            <dd>
+              Rails, Nokogiri, RSpec, ActiveRecord, Action Mailer, ERB, Bundler, Hotwire,
+              Turbo, Importmap
+            </dd>
+          </div>
+          <div>
+            <dt>Portfolio Gemfile</dt>
+            <dd>
+              pg, Faraday, Jbuilder, Puma, importmap-rails, turbo-rails, stimulus-rails,
+              rspec-rails, shoulda-matchers, Capybara, SimpleCov, WebMock, VCR, Faker,
+              Pry, rubocop-rails, dotenv-rails, letter_opener
+            </dd>
+          </div>
+          <div>
+            <dt>Databases &amp; data modeling</dt>
+            <dd>
+              PostgreSQL, SQL, relational database design, data modeling, database
+              migrations, object-relational mapping (ORM), data validation, query
+              development, database relationships
+            </dd>
+          </div>
+          <div>
+            <dt>Frontend &amp; UI</dt>
+            <dd>
+              HTML5, CSS3, JavaScript, Bootstrap, responsive web design, WordPress
+              theming, DOM manipulation, event-driven programming, CSS animations,
+              interactive web design, user interface design
+            </dd>
+          </div>
+          <div>
+            <dt>API development &amp; integration</dt>
+            <dd>
+              REST APIs, WordPress REST API, OpenAI API, JSON, XML, HTTP requests, API
+              authentication, endpoint development, third-party integrations, data
+              extraction and transformation, API testing, Postman
+            </dd>
+          </div>
+          <div>
+            <dt>Automation &amp; web scraping</dt>
+            <dd>
+              Nokogiri, HTML parsing, web scraping, workflow automation, automated
+              reporting, document and PDF generation, data aggregation, data processing
+              pipelines, AI-assisted content generation
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-        <strong>
-          Backend Development &amp; Databases
-        </strong>
+      <!-- Enterprise Systems &amp; Business Technology -->
+      <details>
+        <summary><span>Enterprise Systems &amp; Business Technology</span></summary>
 
-        <div>
-          Ruby, Ruby on Rails, ActiveRecord, PHP,
-          PostgreSQL, SQL, relational data modeling,
-          database migrations, object-oriented programming
-        </div>
+        <dl>
+          <div>
+            <dt>Enterprise applications</dt>
+            <dd>
+              SAP FI, SAP SD, SAP ERP, SAP HANA, SAP HANA Enterprise Cloud, Salesforce,
+              ServiceNow, enterprise resource planning (ERP), software as a service
+              (SaaS)
+            </dd>
+          </div>
+          <div>
+            <dt>Enterprise implementations</dt>
+            <dd>
+              Cloud migration, on-premises to cloud migration, enterprise software
+              implementation, systems integration, ERP integration, business systems
+              analysis, technical implementation, data migration planning, solution
+              design
+            </dd>
+          </div>
+          <div>
+            <dt>Financial technology &amp; compliance</dt>
+            <dd>
+              Electronic invoicing (eInvoicing), electronic accounting (eAccounting), tax
+              compliance software, accounts payable solutions, payment receipts
+              (Complemento de Pagos), international tax compliance implementations
+            </dd>
+          </div>
+          <div>
+            <dt>Business operations</dt>
+            <dd>
+              Business process improvement, workflow optimization, strategic planning,
+              operational efficiency, vendor management, client relationship management,
+              stakeholder management, business process analysis, organizational change
+              management
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-      </article>
+      <!-- Engineering, Testing &amp; Deployment -->
+      <details>
+        <summary><span>Engineering, Testing &amp; Deployment</span></summary>
 
+        <dl>
+          <div>
+            <dt>Software engineering</dt>
+            <dd>
+              Object-oriented programming, modular architecture, separation of concerns,
+              design patterns, code refactoring, exception handling, debugging, input
+              validation, software documentation, version control, dependency management
+            </dd>
+          </div>
+          <div>
+            <dt>Testing &amp; quality assurance</dt>
+            <dd>
+              Test-driven development (TDD), RSpec, unit testing, integration testing,
+              regression testing, API testing, automated testing, user acceptance testing
+              (UAT), test planning, defect tracking, quality assurance
+            </dd>
+          </div>
+          <div>
+            <dt>DevOps &amp; deployment</dt>
+            <dd>
+              Git, GitHub, Git Bash, CI/CD, Heroku, application deployment, production
+              configuration, environment variables, dependency management, application
+              logging, production troubleshooting
+            </dd>
+          </div>
+          <div>
+            <dt>Web infrastructure</dt>
+            <dd>
+              Domain management, DNS configuration, custom domain integration, SSL/TLS
+              certificates, HTTPS, SMTP, IMAP, MX records, SPF, DKIM, DMARC, email
+              integration, web hosting configuration
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-      <!-- FRONTEND -->
+      <!-- Tools &amp; Platforms -->
+      <details>
+        <summary><span>Tools &amp; Platforms</span></summary>
 
-      <article>
+        <dl>
+          <div>
+            <dt>Development</dt>
+            <dd>
+              Visual Studio Code, Git, GitHub, Git Bash, Postman, Heroku, Docker, Bundler
+            </dd>
+          </div>
+          <div>
+            <dt>Project management</dt>
+            <dd>
+              Jira, Confluence, Asana, Rally, Smartsheet, Trello, Miro, ServiceNow
+            </dd>
+          </div>
+          <div>
+            <dt>Enterprise &amp; collaboration</dt>
+            <dd>
+              Salesforce, SAP, SharePoint, Slack, Microsoft Office, Microsoft Teams,
+              Google Workspace
+            </dd>
+          </div>
+          <div>
+            <dt>Web development &amp; hosting</dt>
+            <dd>
+              WordPress, WordPress REST API, Heroku, Namecheap, DNS management, GitHub
+              repositories
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-        <strong>
-          Frontend Development &amp; UI
-        </strong>
+      <!-- Languages, Communication &amp; Education -->
+      <details>
+        <summary><span>Languages, Communication &amp; Education</span></summary>
 
-        <div>
-          HTML, CSS, JavaScript, Bootstrap,
-          Hotwire Turbo, WordPress theming,
-          responsive design
-        </div>
+        <dl>
+          <div>
+            <dt>Languages</dt>
+            <dd>
+              English (native), Spanish (full professional proficiency)
+            </dd>
+          </div>
+          <div>
+            <dt>Linguistics</dt>
+            <dd>
+              Applied linguistics, syntax, semantics, morphology, phonetics, phonology,
+              discourse analysis, language acquisition, sociolinguistics
+            </dd>
+          </div>
+          <div>
+            <dt>Communication</dt>
+            <dd>
+              Bilingual client management, English–Spanish translation, cross-cultural
+              communication, technical writing, business communication, technical
+              documentation, requirements translation, stakeholder presentations,
+              cross-functional leadership
+            </dd>
+          </div>
+          <div>
+            <dt>Training &amp; education</dt>
+            <dd>
+              Instructional design, curriculum development, employee training, technical
+              training, teaching English as a foreign language (TEFL), individualized
+              instruction, workshop facilitation, educational technology
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-      </article>
+      <!-- Creative &amp; Digital Design -->
+      <details>
+        <summary><span>Creative &amp; Digital Design</span></summary>
 
+        <dl>
+          <div>
+            <dt>Digital design</dt>
+            <dd>
+              Interactive web design, user experience (UX) design, user interface (UI)
+              design, information architecture, digital illustration, visual
+              storytelling, creative coding, image processing, digital stencil design
+            </dd>
+          </div>
+          <div>
+            <dt>Traditional &amp; applied arts</dt>
+            <dd>
+              Hand engraving, glass engraving, ceramic engraving, metal engraving,
+              pyrography, woodburning, bone pyrography, stippling, portraiture, mixed
+              media, custom artwork, precision rotary tool operation
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-      <!-- APIs AND AUTOMATION -->
+      <!-- Python, Data Science &amp; Computational Linguistics -->
+      <details>
+        <summary><span><em>In development · Inside Wants Out</em>Python, Data Science &amp; Computational Linguistics</span></summary>
+        <p class="learning">How does the language someone uses to describe themselves change over time? I’m learning Python to study that question through journal entries. These are the tools and methods I’m exploring for the project.</p>
+        <dl>
+          <div>
+            <dt>Python development</dt>
+            <dd>
+              Python, pip, virtual environments (venv), pytest, Jupyter Notebook
+            </dd>
+          </div>
+          <div>
+            <dt>Data &amp; visualization libraries</dt>
+            <dd>
+              pandas, NumPy, SciPy, Matplotlib, Seaborn, statsmodels
+            </dd>
+          </div>
+          <div>
+            <dt>Language &amp; machine learning libraries</dt>
+            <dd>
+              NLTK, spaCy, scikit-learn, textstat, WordCloud
+            </dd>
+          </div>
+          <div>
+            <dt>Data analysis</dt>
+            <dd>
+              Exploratory data analysis (EDA), data cleaning, preprocessing, manipulation
+              and aggregation, feature extraction, pattern recognition, descriptive
+              statistics, statistical analysis, longitudinal data analysis, time-series
+              analysis, data visualization
+            </dd>
+          </div>
+          <div>
+            <dt>Computational linguistics &amp; NLP</dt>
+            <dd>
+              Corpus linguistics, natural language processing, text mining, text
+              preprocessing, tokenization, lemmatization, part-of-speech tagging,
+              sentiment analysis, lexical diversity, word frequency analysis, n-gram
+              analysis, concordance analysis, syntactic and semantic analysis, linguistic
+              feature extraction, regular expressions (regex)
+            </dd>
+          </div>
+          <div>
+            <dt>Machine learning &amp; AI</dt>
+            <dd>
+              Feature engineering, TF-IDF vectorization, text classification, clustering,
+              similarity scoring, large language model (LLM) integration, prompt
+              engineering, AI-assisted document generation
+            </dd>
+          </div>
+          <div>
+            <dt>Research methods</dt>
+            <dd>
+              Quantitative, qualitative and mixed-methods research, longitudinal
+              research, corpus construction, comparative analysis, research design, data
+              interpretation, reproducible research
+            </dd>
+          </div>
+        </dl>
+      </details>
 
-      <article>
-
-        <strong>
-          APIs, AI &amp; Automation
-        </strong>
-
-        <div>
-          REST API development and integration,
-          WordPress REST API, JSON, XML,
-          data transformation, Nokogiri,
-          web scraping, OpenAI API,
-          workflow automation, PDF generation
-        </div>
-
-      </article>
-
-
-      <!-- TESTING -->
-
-      <article>
-
-        <strong>
-          Testing &amp; Deployment
-        </strong>
-
-        <div>
-          RSpec, test-driven development (TDD),
-          Postman, CI/CD, Heroku,
-          DNS configuration, SSL certificates
-        </div>
-
-      </article>
-
-
-      <!-- PROJECT MANAGEMENT -->
-
-      <article>
-
-        <strong>
-          Project &amp; Program Management
-        </strong>
-
-        <div>
-          Agile, Scrum, Kanban, sprint planning,
-          software development life cycle (SDLC),
-          release management, product lifecycle,
-          feature prioritization, product roadmaps,
-          user stories, budget management,
-          risk and dependency management,
-          strategic planning, vendor management,
-          reporting dashboards, operational metrics
-        </div>
-
-      </article>
-
-
-      <!-- ENTERPRISE SYSTEMS -->
-
-      <article>
-
-        <strong>
-          Enterprise Systems &amp; Implementation
-        </strong>
-
-        <div>
-          SAP FI, SAP SD, SAP HANA Enterprise Cloud,
-          cloud migration, ERP and SaaS implementations,
-          system integration, cutover planning,
-          business process improvement, change management
-        </div>
-
-      </article>
-
-
-      <!-- TOOLS -->
-
-      <article>
-
-        <strong>
-          Tools &amp; Platforms
-        </strong>
-
-        <div>
-          Asana, Confluence, Git, GitHub,
-          Jira, Miro, Rally, Salesforce,
-          ServiceNow, SharePoint, Slack,
-          Smartsheet, WordPress
-        </div>
-
-      </article>
-
-
-      <!-- LANGUAGES -->
-
-      <article>
-
-        <strong>
-          Languages &amp; Communication
-        </strong>
-
-        <div>
-          English and Spanish, translation,
-          bilingual client management,
-          requirements gathering,
-          stakeholder management,
-          cross-functional leadership,
-          employee training, instructional design
-        </div>
-
-      </article>
-
+      <!-- Computer Vision &amp; Digital Image Processing -->
+      <details>
+        <summary><span><em>In development · Understudy</em>Computer Vision &amp; Digital Image Processing</span></summary>
+        <p class="learning">I’m learning how to turn photos into stencils I can engrave by hand. These are candidate tools and techniques for the offline Windows app.</p>
+        <dl>
+          <div>
+            <dt>Python libraries &amp; tools</dt>
+            <dd>
+              OpenCV (opencv-python), NumPy, Pillow, SciPy, scikit-image, Matplotlib,
+              PySide6, PyInstaller, ReportLab, pytest
+            </dd>
+          </div>
+          <div>
+            <dt>Computer vision</dt>
+            <dd>
+              Classical computer vision, image preprocessing, image segmentation, edge
+              detection, Canny edge detection, contour detection, feature extraction,
+              image thresholding, adaptive thresholding
+            </dd>
+          </div>
+          <div>
+            <dt>Image processing</dt>
+            <dd>
+              Grayscale conversion, contrast enhancement, Gaussian blur, noise reduction,
+              image filtering, morphological operations, binary image processing,
+              resizing and scaling, pixel manipulation, image transformation, stencil
+              generation
+            </dd>
+          </div>
+          <div>
+            <dt>Applied mathematics</dt>
+            <dd>
+              Linear algebra, matrix operations, multidimensional arrays, coordinate
+              geometry, mathematical morphology, statistical methods, numerical
+              computing, image convolution
+            </dd>
+          </div>
+          <div>
+            <dt>Desktop application development</dt>
+            <dd>
+              Python desktop applications, graphical user interface (GUI) development,
+              local file processing, offline application architecture, image import and
+              export, Windows application packaging, executable distribution
+            </dd>
+          </div>
+        </dl>
+      </details>
     </section>
 
 
