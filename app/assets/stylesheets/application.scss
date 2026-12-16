@@ -800,3 +800,427 @@ html, body {
   75%  { transform: translate(-4px, 3px); }
   100% { transform: translate(0, 0); }
 }
+
+/* ===================================
+   SMOOTH SCROLLING
+=================================== */
+
+html:has(.art-page),
+body:has(.art-page) {
+  scroll-behavior: smooth;
+}
+
+.gallery-section {
+  scroll-margin-top: 40px;
+  padding: 70px 0;
+}
+
+/* ===================================
+   UNDERSTUDY FEATURE
+=================================== */
+
+.understudy-feature {
+  width: 90%;
+  max-width: 1200px;
+  margin: 30px auto 80px;
+  text-align: center;
+}
+
+.understudy-feature-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 70px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(138, 0, 255, 0.18),
+      transparent 75%
+    );
+
+  border: 1px solid rgba(178, 84, 255, 0.4);
+
+  box-shadow:
+    0 0 40px rgba(138, 0, 255, 0.12),
+    inset 0 0 60px rgba(138, 0, 255, 0.08);
+
+  transition: all 0.4s ease;
+}
+
+.understudy-feature-link:hover {
+  text-decoration: none;
+  transform: translateY(-5px);
+
+  border-color: #c67aff;
+
+  box-shadow:
+    0 0 50px rgba(138, 0, 255, 0.35),
+    inset 0 0 80px rgba(138, 0, 255, 0.15);
+}
+
+.understudy-eyebrow {
+  font-family: monospace;
+  font-size: 14px;
+  letter-spacing: 6px;
+  color: #c58aff;
+  margin-bottom: 25px;
+}
+
+.understudy-feature-title {
+  display: block;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(38px, 10vw, 145px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 2px;
+
+  color: #fff;
+
+  text-shadow:
+    0 0 5px #fff,
+    0 0 15px #bd63ff,
+    0 0 35px #8a00ff,
+    0 0 65px #6600cc;
+}
+
+.understudy-feature-tagline {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(28px, 5vw, 64px);
+  color: #ff69b4;
+  margin-top: 10px;
+
+  text-shadow:
+    0 0 12px #ff1493,
+    0 0 30px rgba(255, 20, 147, 0.4);
+}
+
+.understudy-feature-description {
+  color: #c4c4d8;
+  font-size: 18px;
+  margin-top: 24px;
+  letter-spacing: 1px;
+}
+
+.understudy-feature-button {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 14px 28px;
+
+  font-family: monospace;
+  font-size: 15px;
+  letter-spacing: 3px;
+
+  border: 1px solid #a459ff;
+  border-radius: 5px;
+  color: #ddbdff;
+
+  box-shadow:
+    0 0 15px rgba(138, 0, 255, 0.3);
+
+  transition: all 0.3s ease;
+}
+
+.understudy-feature-link:hover .understudy-feature-button {
+  background: #8a00ff;
+  color: white;
+  box-shadow: 0 0 30px #8a00ff;
+}
+
+/* ===================================
+   GALLERY NAVIGATION
+=================================== */
+
+.gallery-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 25px;
+
+  width: 92%;
+  max-width: 1400px;
+  margin: 0 auto 50px;
+}
+
+.gallery-nav-btn {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 22px 25px;
+  border-radius: 8px;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 24px;
+  text-align: center;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.gallery-nav-btn:hover {
+  transform: translateY(-5px);
+  text-decoration: none;
+}
+
+/* BLUE BUTTON */
+
+.glass-nav {
+  color: #70d8ff;
+  border: 1px solid #00bfff;
+
+  text-shadow: 0 0 10px #009dff;
+
+  box-shadow:
+    0 0 15px rgba(0, 191, 255, 0.2),
+    inset 0 0 15px rgba(0, 191, 255, 0.1);
+}
+
+.glass-nav:hover {
+  color: white;
+  background: #006ca3;
+  box-shadow: 0 0 30px #00bfff;
+}
+
+/* AMBER BUTTON */
+
+.pyro-nav {
+  color: #ffbc69;
+  border: 1px solid #ff8500;
+
+  text-shadow: 0 0 10px #ff6600;
+
+  box-shadow:
+    0 0 15px rgba(255, 133, 0, 0.2),
+    inset 0 0 15px rgba(255, 133, 0, 0.1);
+}
+
+.pyro-nav:hover {
+  color: white;
+  background: #a94700;
+  box-shadow: 0 0 30px #ff8500;
+}
+
+/* PURPLE BUTTON */
+
+.moon-nav {
+  color: #d4a4ff;
+  border: 1px solid #a459ff;
+
+  text-shadow: 0 0 10px #8a00ff;
+
+  box-shadow:
+    0 0 15px rgba(138, 0, 255, 0.25),
+    inset 0 0 15px rgba(138, 0, 255, 0.1);
+}
+
+.moon-nav:hover {
+  color: white;
+  background: #6500b8;
+  box-shadow: 0 0 30px #8a00ff;
+}
+
+/* ===================================
+   SECTION HEADINGS
+=================================== */
+
+#glass .gallery-heading h1 {
+  color: #e1f7ff;
+  text-shadow: 0 0 25px rgba(0, 191, 255, 0.4);
+}
+
+.pyro-section .gallery-heading h1 {
+  color: #ffe0ad;
+  text-shadow: 0 0 25px rgba(255, 110, 0, 0.5);
+}
+
+.pyro-section .artist-location {
+  color: #ff9b37;
+}
+
+.pyro-section .gallery-heading {
+  border-bottom-color: rgba(255, 133, 0, 0.35);
+}
+
+.moon-section .gallery-heading h1 {
+  color: #e6d1ff;
+  text-shadow: 0 0 25px rgba(138, 0, 255, 0.6);
+}
+
+.moon-section .artist-location {
+  color: #bc83ff;
+}
+
+.moon-section .gallery-heading {
+  border-bottom-color: rgba(164, 89, 255, 0.35);
+}
+
+/* ===================================
+   COMING SOON PLACEHOLDERS
+=================================== */
+
+.gallery-coming-soon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 350px;
+  padding: 50px 20px;
+
+  text-align: center;
+  border-radius: 10px;
+}
+
+.gallery-coming-soon h2 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(42px, 7vw, 90px);
+  font-style: italic;
+}
+
+.coming-soon-number {
+  font-family: monospace;
+  font-size: 20px;
+  letter-spacing: 4px;
+
+  padding: 8px 18px;
+  margin-bottom: 25px;
+
+  border: 1px solid currentColor;
+  border-radius: 5px;
+}
+
+.pyro-coming-soon {
+  color: #ffb76b;
+
+  background:
+    radial-gradient(
+      ellipse at bottom,
+      rgba(255, 100, 0, 0.18),
+      transparent 75%
+    );
+
+  border: 1px solid rgba(255, 133, 0, 0.2);
+}
+
+.pyro-coming-soon h2 {
+  text-shadow:
+    0 0 20px rgba(255, 133, 0, 0.6),
+    0 0 60px rgba(255, 90, 0, 0.3);
+}
+
+.moon-coming-soon {
+  color: #d6b6ff;
+
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(138, 0, 255, 0.2),
+      transparent 75%
+    );
+
+  border: 1px solid rgba(164, 89, 255, 0.2);
+}
+
+.moon-coming-soon h2 {
+  text-shadow:
+    0 0 20px rgba(138, 0, 255, 0.6),
+    0 0 60px rgba(138, 0, 255, 0.3);
+}
+
+/* ===================================
+   BACK TO TOP BUTTONS
+=================================== */
+
+.gallery-back {
+  text-align: center;
+  margin-top: 70px;
+}
+
+.gallery-back a {
+  display: inline-block;
+  padding: 12px 25px;
+
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 3px;
+
+  color: #a3a3bb;
+  border: 1px solid #44445a;
+  border-radius: 5px;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.gallery-back a:hover {
+  color: white;
+  border-color: #ff1493;
+  box-shadow: 0 0 20px rgba(255, 20, 147, 0.35);
+}
+
+/* ===================================
+   MOBILE
+=================================== */
+
+@media (max-width: 768px) {
+
+  .understudy-feature {
+    margin: 20px auto 50px;
+  }
+
+  .understudy-feature-link {
+    padding: 45px 12px;
+  }
+
+  .understudy-eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .understudy-feature-description {
+    font-size: 15px;
+  }
+
+  .understudy-feature-button {
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 12px 18px;
+  }
+
+  .gallery-navigation {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .gallery-nav-btn {
+    flex: none;
+    font-size: 22px;
+  }
+
+  .gallery-section {
+    padding: 40px 0;
+  }
+
+  .gallery-coming-soon {
+    min-height: 250px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.art-page),
+  body:has(.art-page) {
+    scroll-behavior: auto;
+  }
+}
+

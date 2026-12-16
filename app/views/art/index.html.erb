@@ -1,91 +1,238 @@
 <% content_for :full_screen do %>
 
-<div class="art-page">
+<div class="art-page" id="art-top">
+
+  <!-- HEADER -->
 
   <header class="art-header">
-  <%= image_tag "neon.png", alt: "DREM.MEL" %>
 
-  <%= link_to understudy_path, class: "understudy-link",
-      data: { turbo: false } do %>
-    <span class="understudy-title">UNDERSTUDY</span>
-    <span class="understudy-tagline">Technically Art.</span>
-  <% end %>
-</header>
+    <%= image_tag "neon.png", alt: "DREM.MEL" %>
 
+  </header>
 
+  <!-- UNDERSTUDY FEATURE -->
+
+  <section class="understudy-feature">
+
+    <%= link_to understudy_path,
+        class: "understudy-feature-link",
+        data: { turbo: false } do %>
+
+      <span class="understudy-eyebrow">
+        CURRENTLY IN DEVELOPMENT
+      </span>
+
+      <span class="understudy-feature-title">
+        UNDERSTUDY
+      </span>
+
+      <span class="understudy-feature-tagline">
+        Technically Art.
+      </span>
+
+      <span class="understudy-feature-description">
+        A free, Python-powered stencil generator for artists.
+      </span>
+
+      <span class="understudy-feature-button">
+        EXPLORE THE PROJECT →
+      </span>
+
+    <% end %>
+
+  </section>
+
+  <!-- GALLERY NAVIGATION -->
+
+  <nav class="gallery-navigation">
+
+    <a href="#glass" class="gallery-nav-btn glass-nav" data-turbo="false">
+      Glass After Hours
+    </a>
+
+    <a href="#pyrography" class="gallery-nav-btn pyro-nav" data-turbo="false">
+      Pyrography by Candlelight
+    </a>
+
+    <a href="#unconventional" class="gallery-nav-btn moon-nav" data-turbo="false">
+      Unconventional Under the Moon
+    </a>
+
+  </nav>
 
   <main class="art-gallery">
 
-    <div class="gallery-heading">
-      <p class="artist-location">● MEL LANGHOFF / JAMESTOWN, CO</p>
-      <h1>Glass After Hours</h1>
-      <p class="gallery-subtitle">HAND-ENGRAVED GLASS</p>
-    </div>
+    <!-- ========================= -->
+    <!-- GLASS AFTER HOURS         -->
+    <!-- ========================= -->
 
-    <div class="art-grid">
+    <section id="glass" class="gallery-section">
 
-      <!-- BOB DYLAN -->
-      <div class="art-piece">
+      <div class="gallery-heading">
 
-        <div class="art-image red-glow">
-          <%= image_tag "dylan.jpg", alt: "Bob Dylan" %>
+        <p class="artist-location">
+          ● MEL LANGHOFF / JAMESTOWN, CO
+        </p>
+
+        <h1>Glass After Hours</h1>
+
+        <p class="gallery-subtitle">
+          HAND-ENGRAVED GLASS
+        </p>
+
+      </div>
+
+      <div class="art-grid">
+
+        <!-- BOB DYLAN -->
+
+        <div class="art-piece">
+
+          <div class="art-image red-glow">
+            <%= image_tag "dylan.jpg", alt: "Bob Dylan" %>
+          </div>
+
+          <div class="art-description">
+
+            <span class="selection-number">A1</span>
+
+            <div>
+              <h2>Bob Dylan</h2>
+              <p>Ruby Red Glass · 6 × 4 in.</p>
+            </div>
+
+          </div>
+
         </div>
 
-        <div class="art-description">
-          <span class="selection-number">A1</span>
+        <!-- JIMI HENDRIX -->
 
-          <div>
-            <h2>Bob Dylan</h2>
-            <p>Ruby Red Glass · 6 × 4 in.</p>
+        <div class="art-piece">
+
+          <div class="art-image purple-glow">
+            <%= image_tag "hendrix.jpg", alt: "Jimi Hendrix" %>
           </div>
+
+          <div class="art-description">
+
+            <span class="selection-number">A2</span>
+
+            <div>
+              <h2>Jimi Hendrix</h2>
+              <p>Burgundy Glass · 6 × 4 in.</p>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- JAMESTOWN MERCANTILE -->
+
+        <div class="art-piece">
+
+          <div class="art-image blue-glow">
+            <%= image_tag "mercantile.jpg", alt: "Jamestown Mercantile" %>
+          </div>
+
+          <div class="art-description">
+
+            <span class="selection-number">A3</span>
+
+            <div>
+              <h2>Jamestown Mercantile</h2>
+              <p>Cobalt Blue Glass · 4 × 6 in.</p>
+            </div>
+
+          </div>
+
         </div>
 
       </div>
 
-      <!-- JIMI HENDRIX -->
-      <div class="art-piece">
+      <div class="gallery-back">
+        <a href="#art-top" data-turbo="false">↑ BACK TO TOP</a>
+      </div>
 
-        <div class="art-image purple-glow">
-          <%= image_tag "hendrix.jpg", alt: "Jimi Hendrix" %>
-        </div>
+    </section>
 
-        <div class="art-description">
-          <span class="selection-number">A2</span>
+    <!-- ========================= -->
+    <!-- PYROGRAPHY BY CANDLELIGHT -->
+    <!-- ========================= -->
 
-          <div>
-            <h2>Jimi Hendrix</h2>
-            <p>Burgundy Glass · 6 × 4 in.</p>
-          </div>
-        </div>
+    <section id="pyrography" class="gallery-section pyro-section">
+
+      <div class="gallery-heading">
+
+        <p class="artist-location">
+          ● MEL LANGHOFF / JAMESTOWN, CO
+        </p>
+
+        <h1>Pyrography by Candlelight</h1>
+
+        <p class="gallery-subtitle">
+          WOOD · BONE · FIRE
+        </p>
 
       </div>
 
-      <!-- JAMESTOWN MERCANTILE -->
-      <div class="art-piece">
+      <div class="gallery-coming-soon pyro-coming-soon">
 
-        <div class="art-image blue-glow">
-          <%= image_tag "mercantile.jpg", alt: "Jamestown Mercantile" %>
-        </div>
+        <span class="coming-soon-number">B1</span>
 
-        <div class="art-description">
-          <span class="selection-number">A3</span>
-
-          <div>
-            <h2>Jamestown Mercantile</h2>
-            <p>Cobalt Blue Glass · 4 × 6 in.</p>
-          </div>
-        </div>
+        <h2>Coming Soon</h2>
 
       </div>
 
-    </div>
+      <div class="gallery-back">
+        <a href="#art-top" data-turbo="false">↑ BACK TO TOP</a>
+      </div>
+
+    </section>
+
+    <!-- ============================== -->
+    <!-- UNCONVENTIONAL UNDER THE MOON  -->
+    <!-- ============================== -->
+
+    <section id="unconventional" class="gallery-section moon-section">
+
+      <div class="gallery-heading">
+
+        <p class="artist-location">
+          ● MEL LANGHOFF / JAMESTOWN, CO
+        </p>
+
+        <h1>Unconventional Under the Moon</h1>
+
+        <p class="gallery-subtitle">
+          MIXED MEDIA · EXPERIMENTS · EVERYTHING ELSE
+        </p>
+
+      </div>
+
+      <div class="gallery-coming-soon moon-coming-soon">
+
+        <span class="coming-soon-number">C1</span>
+
+        <h2>Coming Soon</h2>
+
+      </div>
+
+      <div class="gallery-back">
+        <a href="#art-top" data-turbo="false">↑ BACK TO TOP</a>
+      </div>
+
+    </section>
 
   </main>
 
+  <!-- FOOTER -->
+
   <footer class="art-footer">
 
-    <%= link_to "← RETURN TO MACHINE", root_path,
-        class: "return-machine", data: { turbo: false } %>
+    <%= link_to "← RETURN TO MACHINE",
+        root_path,
+        class: "return-machine",
+        data: { turbo: false } %>
 
     <p>DREM.MEL · HANDMADE IN COLORADO</p>
 
