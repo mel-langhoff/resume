@@ -12,4 +12,6 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   get '/art', to: 'art#index', as: 'art'
+
+  get "/art/understudy", to: "understudy#show", as: :understudy
 end

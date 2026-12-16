@@ -1,0 +1,83 @@
+(() => {
+  const root = document.querySelector('#zine');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = 'true';
+  document.addEventListener('turbo:before-cache',()=>{delete root.dataset.ready;}, {once:true});
+  const find = selector => root.querySelector(selector);
+  const canvas = find('canvas'), ctx = canvas.getContext('2d');
+  const detail = find('#uz-detail'), save = find('#uz-download');
+  const modes = [...root.querySelectorAll('fieldset button')];
+  let mode = 0, gray, request = 0;
+  function render() {
+    if (!gray) return;
+    const {width:w,height:h} = canvas, level = +detail.value;
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = '#6022ba';
+    if (mode === 0) {
+      const size = Math.max(2, Math.round(Math.max(w,h)*(0.017-level*0.00014)));
+      ctx.beginPath();
+      for(let y=0;y<h;y+=size) for(let x=0;x<w;x+=size) {
+        let sum=0, count=0;
+        for(let a=y;a<Math.min(y+size,h);a++)
+          for(let b=x;b<Math.min(x+size,w);b++) {
+            sum+=gray[a*w+b]; count++;
+          }
+        const radius=size*0.61*Math.sqrt(1-sum/count/255);
+        if(radius<0.45) continue;
+        ctx.moveTo(x+size/2+radius,y+size/2);
+        ctx.arc(x+size/2,y+size/2,radius,0,Math.PI*2);
+      }
+      ctx.fill();
+    } else {
+      const result=ctx.createImageData(w,h), pixels=result.data;
+      pixels.fill(255);
+      for(let i=0;i<gray.length;i++){
+        const edge=i>=w && i<w*(h-1) && i%w>0 && i%w<w-1 &&
+          Math.abs(gray[i-1]-gray[i+1])+Math.abs(gray[i-w]-gray[i+w])>135-level*1.25;
+        if(mode===1 ? edge : gray[i]<18+2.2*level){
+          pixels[i*4]=96; pixels[i*4+1]=34; pixels[i*4+2]=186;
+        }
+      }
+      ctx.putImageData(result,0,0);
+    }
+  }
+  async function load(file) {
+    const id=++request, photo=new Image(), status=find('[role=status]');
+    photo.src=file ? URL.createObjectURL(file) : find('.uz-pic img').src;
+    save.disabled=true;
+    try {
+      await photo.decode();
+      if(id!==request) return;
+      const scale=Math.min(1,1600/Math.max(photo.width,photo.height));
+      const w=canvas.width=Math.max(1,Math.round(photo.width*scale));
+      const h=canvas.height=Math.max(1,Math.round(photo.height*scale));
+      ctx.fillStyle='white';
+      ctx.fillRect(0,0,w,h);
+      ctx.drawImage(photo,0,0,w,h);
+      const data=ctx.getImageData(0,0,w,h).data;
+      gray=new Uint8ClampedArray(w*h);
+      for(let i=0;i<gray.length;i++)
+        gray[i]=data[4*i]*.299+data[4*i+1]*.587+data[4*i+2]*.114;
+      render();
+      save.disabled=false;
+      status.textContent='';
+    } catch {
+      if(id===request) status.textContent='That one stumped me. Try a PNG or JPEG.';
+    } finally { if(file) URL.revokeObjectURL(photo.src); }
+  }
+  find('#uz-file').onchange=e=>{if(e.target.files.length) load(e.target.files[0]);};
+  modes.forEach((button,i)=>button.onclick=()=>{
+    mode=i;
+    modes.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    render();
+  });
+  detail.oninput=render;
+  save.onclick=()=>{
+    const link=document.createElement('a');
+    link.download='understudy-'+modes[mode].textContent+'.png';
+    link.href=canvas.toDataURL();
+    link.click();
+  };
+  load();
+})();
