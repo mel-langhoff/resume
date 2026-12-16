@@ -1,97 +1,37 @@
-<% content_for :full_screen do %>
-<style>
-html:has(.citrus),body:has(.citrus){margin:0;height:auto;overflow:visible;background:#fff8e9}
-.citrus{--ink:#101d37;--orange:#b73400;background:#fff8e9;color:var(--ink);font:17px/1.6 Arial,sans-serif}
-.citrus *{box-sizing:border-box}
-.citrus a{color:inherit;text-decoration:none}
-.citrus a:focus-visible,.citrus input:focus-visible+label{outline:3px solid #239bff;outline-offset:5px}
-.citrus nav,.citrus footer{display:flex;flex-wrap:wrap;align-items:center;gap:3vw;background:var(--ink);color:white;padding:18px 6%}
-.citrus nav a:first-child,.citrus footer a:first-child{margin-right:auto}
-.citrus nav a:hover,.citrus footer a:hover{color:#ffc850}
-.citrus a,.citrus label,.citrus small,.citrus .slot{font:700 14px/1.4 monospace;letter-spacing:.04em;text-transform:uppercase}
-.citrus header{background:#600d00;color:#fff7d9;position:relative;isolation:isolate;min-height:33.333vw;padding:4vw 5%;display:flex;align-items:center;overflow:hidden}
-.citrus header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:77% center;z-index:-1}
-.citrus h1{font:italic 1000 4.45vw/1 'Arial Black',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.065em;margin:1.3vw 0;transform:rotate(-4deg) scaleX(.9);transform-origin:left;text-shadow:0 .08em #6c1602,0 .12em #321320}
-.citrus h1 span{color:#ffdc54}
-.citrus header p{margin:2vw 0 0;font:bold italic clamp(16px,1.65vw,32px) Georgia,serif}
-.citrus main{width:88%;max-width:1120px;margin:auto;padding-bottom:42px}
-.citrus .intro,.citrus article{display:grid;grid-template-columns:36% 1fr;column-gap:7%;row-gap:20px;padding:clamp(36px,5vw,76px) 0}
-.citrus h2,.citrus h3{font:italic 900 clamp(32px,3.5vw,52px)/1.02 Arial,sans-serif;letter-spacing:-.055em;margin:0}
-.citrus h2{color:var(--orange)}
-.citrus p{margin:0 0 16px}
-.citrus p:last-child{margin-bottom:0}
-.citrus .intro em{font:bold italic 21px/1.3 Georgia,serif}
-.citrus fieldset{border:0;padding:0;margin:0;min-width:0}
-.citrus legend{float:none;width:auto;padding:0;margin:0 0 15px;font:bold 15px monospace;text-transform:uppercase;letter-spacing:.08em}
-.citrus .keys{display:flex;flex-wrap:wrap;gap:12px;background:var(--ink);padding:18px 20px 22px;border-radius:12px}
-.citrus input{position:absolute;opacity:0;width:1px;height:1px}
-.citrus label,.citrus .action,.citrus .slot{display:inline-block;padding:12px 18px;background:linear-gradient(#fffce8,#ffdfad);border:1px solid #fff3cd;color:#411203;border-radius:7px;box-shadow:0 4px #b55623;cursor:pointer;margin:0;text-align:center}
-.citrus label{flex:1 0 auto}
-.citrus input:checked+label,.citrus .slot{background:linear-gradient(#ffcc44,#ff801b);box-shadow:0 2px #bd4600,0 0 17px #ff862575}
-.citrus input:checked+label{transform:translateY(2px);text-decoration:underline;text-underline-offset:4px}
-.citrus label:hover,.citrus .action:hover{filter:brightness(1.1)}
-.citrus .slot{cursor:default;margin-bottom:20px;font-size:18px;padding:7px 17px}
-.citrus article{border-bottom:2px solid #edc99c}
-.citrus h3{font-size:clamp(31px,3vw,44px)}
-.citrus .tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:22px 0}
-.citrus li{font:700 13px/1.5 monospace;padding:4px 10px;background:#ffe6bb;color:#773100;border-radius:4px}
-.citrus .action{background:var(--orange);color:white;box-shadow:0 4px #6c2106;border-color:#922a00}
-.citrus article small{color:#963400;display:block;margin-top:14px}
-.citrus fieldset:has(#c-backend:checked) article:not(.backend),
-.citrus fieldset:has(#c-automation:checked) article:not(.automation),
-.citrus fieldset:has(#c-web:checked) article:not(.web),
-.citrus fieldset:has(#c-python:checked) article:not(.python){display:none}
-@media(max-width:760px){
-  .citrus header{padding:56vw 5% 32px}
-  .citrus header img{width:195%;max-width:none;height:auto;left:auto;right:-1%;mask-image:linear-gradient(black 70%,transparent)}
-  .citrus h1{font-size:8.1vw;margin:20px 0 12px}
-  .citrus header p{margin:0}
-  .citrus .intro,.citrus article{grid-template-columns:1fr}
-  .citrus nav,.citrus footer{padding:16px 4%}
-  .citrus nav a,.citrus footer a,.citrus label{font-size:12px}
-  .citrus .keys{padding:14px 12px 18px;gap:11px}
-  .citrus label{padding:12px 9px}
-}
-</style>
-<div class="citrus" id="projects-top" data-turbo="false">
-  <nav aria-label="Portfolio">
-    <a href="/">← Machine</a>
-    <a href="/bio">About</a>
-    <a href="/resume">Résumé</a>
-    <a href="/contact">Contact</a>
-  </nav>
-  <header>
-    <%= image_tag "projects-orange.png", alt: "", fetchpriority: "high" %>
-    <div>
-      <small>Mel Langhoff &nbsp; / &nbsp; Projects</small>
-      <h1>Freshly squeezed.<br><span>Locally developed.</span></h1>
-      <p>100% Concentrated Problem Solving.</p>
-    </div>
-  </header>
-  <main>
-    <section class="intro">
-      <h2>“Why isn’t there something that does this already?”</h2>
-      <div>
-        <p>Most of my projects start with that question.</p>
-        <p>Sometimes there is, and sometimes I just don’t like how it works. Somewhere between looking for a solution and wondering how difficult it would be to build one myself, I inevitably end up opening VS Code.</p>
-        <p>I like automating repetitive tasks and finding simpler ways to do things. These projects give me an excuse to learn new languages, experiment with unfamiliar tools, and build things I actually want to use.</p>
-        <p><em>Occasionally, I even save more time than I spent building them.</em></p>
-      </div>
-    </section>
-    <fieldset>
-      <legend>Make a selection</legend>
-      <div class="keys">
-        <input type="radio" name="project-type" id="c-all" checked>
-        <label for="c-all">All projects</label>
-        <input type="radio" name="project-type" id="c-backend">
-        <label for="c-backend">Backend</label>
-        <input type="radio" name="project-type" id="c-automation">
-        <label for="c-automation">Automation</label>
-        <input type="radio" name="project-type" id="c-web">
-        <label for="c-web">Web development</label>
-        <input type="radio" name="project-type" id="c-python">
-        <label for="c-python">Python</label>
-      </div>
+<div class="chip-wrapper">
+  <div class="chip-stage">
+
+    <%= image_tag "chips.png", class: "chip-img" %>
+
+    <%= link_to "←", root_path, class: "chip-back-btn", data: { turbo: false } %>
+
+    <div class="chip-textbox">
+      <h2>Projects</h2>
+
+      <% @by_type.each do |project| %>
+        <div class="project-card">
+          <h3>Personal Portfolio</h3>
+          <p>Designed and deployed an interactive full-stack Ruby on Rails portfolio application featuring a custom vending machine UI with animated navigation, delayed rendering, and user-triggered interactions. Built RESTful backend services with ActiveRecord and PostgreSQL to dynamically manage project content and resume data. Implemented frontend behavior using JavaScript, HTML, CSS, and Bootstrap, including animation sequencing, image preloading, and Turbo-compatible event handling. Tested application features with RSpec, validated endpoints with Postman, and deployed to Heroku with a custom domain and production configuration.</p>
+          <p class="tech">Tech: Ruby on Rails, Ruby, PostgreSQL, ActiveRecord, REST APIs, JavaScript, RSpec, Postman, HTML, CSS, Bootstrap, Turbo, Heroku, Git</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Pimp My Res</h3>
+          <p>Built a Ruby on Rails automation platform that scrapes job postings and generates tailored resumes using Nokogiri web scraping and OpenAI API integrations. Designed modular, service-oriented components for data ingestion, content generation, and PDF export, enabling dynamic resume customization per job posting. Implemented relational data models with ActiveRecord and PostgreSQL to manage structured professional data and job metadata. Developed the user interface with HTML, CSS, and Bootstrap, and integrated automated testing with RSpec, API validation with Postman, and CI/CD workflows for continuous improvement.</p>
+          <p class="tech">Tech: Ruby on Rails, Ruby, PostgreSQL, Nokogiri, OpenAI API, REST APIs, ActiveRecord, HTML, CSS, Bootstrap, RSpec, Postman, CI/CD, Git</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Professional API</h3>
+          <p>Engineered a Ruby on Rails backend API that collects, structures, and serves professional experience data to support automated résumé generation and formatting tools. Designed RESTful endpoints and relational data models using ActiveRecord and PostgreSQL to store and expose structured career information. Enabled integration with external services and frontend applications for dynamic resume assembly and customization. Demonstrates backend API design, data normalization, and scalable architecture for content-driven applications.</p>
+          <p class="tech">Tech: Ruby, Ruby on Rails, PostgreSQL, ActiveRecord, REST APIs, JSON, RSpec, Git</p>
+        </div>
+
+        <div class="project-card">
+          <h3>Top Shelf Roles</h3>
+          <p>Developed a Ruby on Rails application that aggregates, scores, and ranks curated backend engineering job postings into a searchable dashboard, reducing the need to manually browse multiple job boards. Implemented web scraping services to collect job data from multiple sources and built AI-driven scoring logic to evaluate role relevance based on keywords and requirements. Designed relational data models with ActiveRecord and PostgreSQL, and built filtering and search functionality by title, company, and location. Developed a responsive frontend using HTML, CSS, and Bootstrap, and deployed to Heroku with continuous updates to job data.</p>
+          <p class="tech">Tech: Ruby, Ruby on Rails, PostgreSQL, ActiveRecord, REST APIs, JSON, Web Scraping, RSpec, Bootstrap, HTML, CSS, Git, Heroku</p>
+        </div>
 
       <!-- C1 — Town of Jamestown Website -->
       <article class="web">
