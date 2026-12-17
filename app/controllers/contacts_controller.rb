@@ -66,6 +66,9 @@ class ContactsController < ApplicationController
     )
   end
 
+
+
+
   def valid_contact?
     limits = {
       name: 100,

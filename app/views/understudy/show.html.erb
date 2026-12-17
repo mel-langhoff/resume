@@ -2,15 +2,21 @@
 
   <section class="runner">
 
+    <!-- TOP NAVIGATION -->
+
     <div class="understudy-navigation">
       <%= link_to "✦  GLASS AFTER HOURS  ✦", "/art",
           class: "understudy-button",
           data: { turbo: false } %>
     </div>
 
+    <!-- UNDERSTUDY HERO -->
+
     <%= image_tag "understudy.png",
         class: "understudy-hero",
         alt: "Understudy — Second Best. Technically Art." %>
+
+    <!-- UNDERSTUDY DESCRIPTION -->
 
     <div class="understudy-description">
 
@@ -39,10 +45,79 @@
 
       <div class="understudy-ticket">
         <span class="ticket-status">COMING SOON</span>
-        <span class="ticket-download">Free Download for Windows</span>
+        <span class="ticket-download">
+          Free Download for Windows
+        </span>
       </div>
 
     </div>
+
+    <!-- REHEARSAL -->
+
+    <div class="understudy-description">
+
+      <p class="understudy-category">
+        ✦ &nbsp; NOW SHOWING &nbsp; ✦
+      </p>
+
+      <h2>REHEARSAL</h2>
+
+      <p class="understudy-punchline">
+        Haven't we seen this one before?
+      </p>
+
+      <%= link_to rehearsal_path,
+          class: "rehearsal-link",
+          data: { turbo: false } do %>
+
+        <img src="/rehearsal/stage.webp"
+             alt="Rehearsal — Two theatrical cats taking a bow"
+             style="width: 100%;
+                    max-width: 900px;
+                    display: block;
+                    margin: 35px auto;
+                    border-radius: 20px;">
+
+      <% end %>
+
+      <p class="understudy-blurb">
+        Somewhere between collecting reference images,
+        generating stencils, and saving files with incredibly
+        descriptive names like <em>asdfghjkl.png</em>,
+        I realized I had a problem.
+      </p>
+
+      <p class="understudy-blurb">
+        So I built <strong>Rehearsal</strong>, a Python-based
+        image similarity detection tool that identifies
+        duplicate and visually similar images regardless
+        of their filenames.
+      </p>
+
+      <p class="understudy-verdict">
+        For artists, photographers, and
+        <em>digital hoarders everywhere.</em>
+      </p>
+
+      <div class="understudy-navigation">
+        <%= link_to rehearsal_path,
+    class: "rehearsal-link",
+    data: { turbo: false } do %>
+
+  <%= image_tag "stage.webp",
+      alt: "Rehearsal",
+      style: "width: 100%;
+              max-width: 900px;
+              display: block;
+              margin: 35px auto;
+              border-radius: 20px;" %>
+
+<% end %>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
 
     <div class="understudy-navigation">
       <%= link_to "✦  RETURN TO MACHINE  ✦", root_path,

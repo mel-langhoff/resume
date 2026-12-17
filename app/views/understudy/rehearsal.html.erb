@@ -1,0 +1,133 @@
+<% content_for :full_screen do %>
+
+<main id="rh" data-turbo="false">
+
+  <nav>
+    <%= link_to "← Understudy", understudy_path %>
+    <span>✦ Technically Art ✦</span>
+    <%= link_to "Machine ↗", root_path %>
+  </nav>
+
+  <header>
+    <small>Mel Langhoff presents</small>
+
+    <h1>Rehearsal</h1>
+
+    <i>Haven’t we seen this one before?</i>
+
+    <p>
+      A Python tool that spots look-alike images, even when
+      their filenames have nothing in common.
+    </p>
+  </header>
+
+  <figure>
+
+    <%= image_tag "stage.webp",
+        alt: "Two black cats in matching tuxedos tip their hats under twin spotlights." %>
+
+    <figcaption>
+      Same act, different takes. Can you spot two differences?
+    </figcaption>
+
+    <details>
+      <summary>Reveal the differences</summary>
+
+      <p>
+        The cat on the left is winking. The other has both
+        eyes open and a sleeve that’s coming apart in pixels.
+      </p>
+    </details>
+
+  </figure>
+
+  <section>
+
+    <%= image_tag "backstage.webp",
+        loading: "lazy",
+        alt: "A cat inspects two moon prints with a magnifying glass." %>
+
+    <article>
+
+      <small>Behind the curtain</small>
+
+      <h2>My filing system was a cry for help.</h2>
+
+      <p>
+        I found a file called <strong>jerry.png</strong>
+        and another called
+        <strong>Purple Guitarist Portrait with Floral Strap.png</strong>.
+        Apparently those were both perfectly reasonable
+        names for what looked like the same picture.
+      </p>
+
+      <p>
+        Between glass engravings, woodburning stencils and
+        reference photos, I’d collected a lot of near misses
+        and repeat performances. So I built Rehearsal.
+      </p>
+
+      <p>
+        It compares the images themselves and gives me a
+        shortlist of pairs to check. I still get to decide
+        which version deserves a spot on my workbench.
+      </p>
+
+    </article>
+
+  </section>
+
+  <aside>
+
+    <small>Python prototype / Sample run</small>
+
+    <h2>The First Rehearsal</h2>
+
+    <div>
+
+      <span>
+        <strong>81</strong>
+        Images scanned
+      </span>
+
+      <span>
+        <strong>4</strong>
+        Pairs flagged
+      </span>
+
+      <span>
+        <strong>3</strong>
+        Zero scores
+      </span>
+
+    </div>
+
+    <details>
+
+      <summary>Read the similarity report</summary>
+
+      <p>
+        Three pairs scored 0, including the two guitarist
+        files. The fourth scored 2. Lower scores indicate
+        a closer visual match. A zero means the comparison
+        found no difference by its measure.
+        The files could still differ.
+      </p>
+
+    </details>
+
+  </aside>
+
+  <footer>
+
+    <%= link_to "← Back to Understudy", understudy_path %>
+
+    <span>✦</span>
+
+    <%= link_to "Explore the gallery →", "/art" %>
+
+  </footer>
+
+</main>
+
+<% end %>

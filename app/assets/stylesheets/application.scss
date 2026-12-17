@@ -1224,3 +1224,357 @@ body:has(.art-page) {
   }
 }
 
+
+
+/* =========================================
+   REHEARSAL — TECHNICALLY ART
+========================================= */
+
+html:has(#rh),
+body:has(#rh) {
+  margin: 0;
+  padding: 0;
+  background: #100e1a;
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: auto;
+}
+
+#rh,
+#rh * {
+  box-sizing: border-box;
+}
+
+#rh {
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #601c2a,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      #361321,
+      transparent 35%
+    ),
+    #100e1a;
+
+  color: #ffedcd;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  padding: 0 5vw 50px;
+  min-height: 100vh;
+  width: 100%;
+}
+
+#rh > * {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* NAVIGATION */
+
+#rh nav,
+#rh footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 3px double #ad7749;
+}
+
+#rh nav,
+#rh small,
+#rh footer,
+#rh summary {
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffc76e;
+}
+
+#rh a {
+  color: #ffc76e;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+#rh a:hover {
+  color: #fff4cf;
+  text-shadow: 0 0 18px #ffb341;
+}
+
+/* HERO */
+
+#rh header {
+  padding: 65px 0 40px;
+}
+
+#rh h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 12vw, 155px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: -0.06em;
+  color: #ffe7b3;
+
+  margin: 15px 0 25px;
+
+  text-shadow:
+    0 4px 0 #bb3827,
+    0 8px 0 #68171e,
+    0 0 35px #ff9a3335;
+}
+
+#rh h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 55px);
+  font-weight: bold;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: #ffe7b3;
+  margin: 20px 0;
+}
+
+#rh header i {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 3vw, 36px);
+  color: #ffd089;
+  margin-bottom: 20px;
+}
+
+#rh p {
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 58ch;
+  margin: 18px auto;
+  color: #f2dfcf;
+}
+
+#rh p strong {
+  color: #ffc76e;
+}
+
+/* IMAGES */
+
+#rh img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 2px solid #d69a50;
+
+  box-shadow:
+    0 0 30px #ffad3825,
+    0 20px 60px #00000080;
+}
+
+#rh figure {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+#rh figcaption {
+  color: #ffe7b3;
+  margin: 30px 0 12px;
+  font-size: 24px;
+  font-style: italic;
+}
+
+/* INTERACTIVE REVEALS */
+
+#rh details {
+  margin: 20px auto;
+  max-width: 750px;
+}
+
+#rh summary {
+  cursor: pointer;
+  padding: 16px 24px;
+  list-style-position: inside;
+  transition: all 0.3s ease;
+}
+
+#rh summary:hover {
+  color: #fff4cf;
+  text-shadow: 0 0 15px #ffb341;
+}
+
+#rh details[open] p {
+  animation: rehearsalReveal 0.4s ease;
+}
+
+@keyframes rehearsalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BEHIND THE CURTAIN */
+
+#rh section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  text-align: left;
+  padding: 90px 0;
+}
+
+#rh article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#rh article p {
+  margin: 20px 0;
+}
+
+/* VINTAGE THEATER TICKET */
+
+#rh aside {
+  background: linear-gradient(
+    135deg,
+    #ffedc9,
+    #f3cf91
+  );
+
+  color: #401222;
+  padding: 55px 5%;
+  outline: 2px solid #91312c;
+  outline-offset: -12px;
+  border-radius: 14px;
+
+  box-shadow:
+    0 15px 50px #00000060,
+    0 0 40px #ffb34120;
+}
+
+#rh aside h2 {
+  color: #551725;
+}
+
+#rh aside small,
+#rh aside summary,
+#rh aside p {
+  color: #691f26;
+}
+
+#rh aside summary:hover {
+  color: #b12c32;
+  text-shadow: none;
+}
+
+#rh aside div {
+  display: flex;
+  justify-content: space-evenly;
+  margin: 40px 0;
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+#rh aside span {
+  flex: 1;
+}
+
+#rh aside span + span {
+  border-left: 2px dashed #9b694b;
+}
+
+#rh aside strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: bold;
+  line-height: 1.2;
+  color: #781e27;
+  margin-bottom: 10px;
+}
+
+/* FOOTER */
+
+#rh footer {
+  margin-top: 60px;
+  border-top: 3px double #ad7749;
+  border-bottom: none;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  #rh {
+    padding: 0 5vw 30px;
+  }
+
+  #rh nav span {
+    display: none;
+  }
+
+  #rh nav,
+  #rh footer,
+  #rh small,
+  #rh summary {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  #rh header {
+    padding: 40px 0 25px;
+  }
+
+  #rh p {
+    font-size: 16px;
+  }
+
+  #rh section {
+    grid-template-columns: 1fr;
+    padding: 50px 0;
+    gap: 35px;
+  }
+
+  #rh figcaption {
+    font-size: 20px;
+  }
+
+  #rh aside {
+    padding: 40px 20px;
+  }
+
+  #rh aside div {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  #rh aside span {
+    padding: 0 5px;
+  }
+
+  #rh footer {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rh details[open] p {
+    animation: none;
+  }
+}
