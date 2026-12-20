@@ -14,7 +14,14 @@
 
 <%= link_to projects_path, class: "machine-btn", data: { key: "projects", turbo: false } do %><% end %>
 
-<%= link_to "mailto:mlanghoff@uwalumni.com", class: "machine-btn", data: { key: "contact" } do %><% end %>
+<%= link_to contact_path,
+    class: "machine-btn",
+    aria: { label: "Contact" },
+    data: {
+      key: "contact",
+      turbo: false
+    } do %>
+<% end %>
 
 <%= link_to art_path, class: "machine-btn", data: { key: "art", turbo: false } do %><% end %>
 

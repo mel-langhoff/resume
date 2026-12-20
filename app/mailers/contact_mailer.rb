@@ -1,27 +1,39 @@
-require 'mailgun-ruby'
+class ContactMailer < ApplicationMailer
 
-class ContactMailer
-  def self.send_contact(contact)
-    domain = "sandbox159f1254315e4ac2bc2ba35e097a7666.mailgun.org"
+  def send_contact(fields)
 
-    mg_client = Mailgun::Client.new(
-      ENV["MAILGUN_API_KEY"],
-      "api.eu.mailgun.net"
+    message_body = <<~TEXT
+      NEW PORTFOLIO MESSAGE
+      ===============================
+
+      Name:
+      #{fields[:name]}
+
+      Email:
+      #{fields[:email]}
+
+      Reason:
+      #{fields[:reason]}
+
+      Subject:
+      #{fields[:subject]}
+
+      Message:
+      #{fields[:message]}
+
+      ===============================
+      Sent through mel-langhoff.com
+    TEXT
+
+    mail(
+      from: "Mel Langhoff Portfolio <mel@mel-langhoff.com>",
+      to: "mel@mel-langhoff.com",
+      reply_to: fields[:email],
+      subject: "[Portfolio] #{fields[:subject]}",
+      body: message_body,
+      content_type: "text/plain"
     )
 
-    message_params = {
-      from: "Portfolio <mailgun@#{domain}>",
-      to: "mlanghoff@uwalumni.com",
-      subject: "New message from #{contact.name}",
-      text: <<~TEXT
-        Name: #{contact.name}
-        Email: #{contact.email}
-
-        Message:
-        #{contact.message}
-      TEXT
-    }
-
-    mg_client.send_message(domain, message_params)
   end
+
 end

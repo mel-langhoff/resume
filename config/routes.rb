@@ -14,4 +14,8 @@ Rails.application.routes.draw do
   get '/art', to: 'art#index', as: 'art'
 
   get "/art/understudy", to: "understudy#show", as: :understudy
+
+get "/art/understudy/rehearsal", to: "understudy#rehearsal", as: :rehearsal
+
+
 end
